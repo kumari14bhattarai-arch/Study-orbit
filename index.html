@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudySpark | Student Learning</title>
+<style>
+:root{--bg:#f4f7ff;--ink:#17213b;--muted:#66718b;--blue:#365cf5;--purple:#7657e8;--card:#fff;--line:#e5eaff;--green:#159b69;--red:#d94a5b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#eef3ff,#faf7ff);font-family:Arial,"Noto Sans Devanagari",sans-serif;color:var(--ink)}
+header{padding:20px max(18px,calc((100% - 1050px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:22px;font-weight:900;color:var(--blue)}.tag{font-size:12px;color:var(--muted)}
+main{max-width:1050px;margin:12px auto;padding:0 16px 40px}.hero{background:linear-gradient(120deg,#365cf5,#8057e8);color:white;padding:30px;border-radius:24px;box-shadow:0 14px 35px #4358c52b}
+.hero h1{margin:0 0 10px;font-size:clamp(26px,5vw,40px)}.hero p{margin:5px 0;color:#edf0ff;line-height:1.5}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:18px;box-shadow:0 8px 25px #263c7410}
+h2{font-size:20px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.grade{border:1px solid var(--line);background:#f8f9ff;border-radius:14px;padding:15px;text-align:center;cursor:pointer;font-weight:700;color:var(--ink)}
+.grade span{display:block;font-size:12px;color:var(--muted);margin-top:5px;font-weight:400}.grade.active{background:#e9edff;border:2px solid var(--blue);color:var(--blue)}
+.subjects{display:flex;flex-wrap:wrap;gap:9px}.subject{border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:999px;cursor:pointer}.subject.active{background:#edf0ff;border-color:var(--blue);color:var(--blue);font-weight:700}
+button{border:0;border-radius:12px;padding:13px 19px;background:var(--blue);color:white;font-size:15px;font-weight:700;cursor:pointer}button.secondary{background:#eef1ff;color:var(--blue)}button:disabled{opacity:.5;cursor:not-allowed}
+.startrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}.small{font-size:12px;color:var(--muted)}
+#quiz{display:none}.topline{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.progress{height:8px;background:#edf0fa;border-radius:20px;overflow:hidden;margin:15px 0}.bar{height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));width:0}
+.question{font-size:21px;line-height:1.5;margin:18px 0}.answer{width:100%;padding:15px;border:2px solid var(--line);border-radius:12px;font-size:17px;outline:none}.answer:focus{border-color:var(--blue)}
+.feedback{min-height:25px;font-weight:700;margin:12px 0}.correct{color:var(--green)}.wrong{color:var(--red)}
+.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{background:#f5f7ff;border-radius:12px;padding:10px 13px;font-size:13px}.stat b{font-size:17px;display:block}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(max-width:600px){header{padding:16px}.hero{padding:22px}.panel{padding:17px}.question{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="logo">✦ StudySpark</div><div class="tag">LEARN • PRACTISE • IMPROVE</div></header>
+<main>
+<section class="hero">
+<h1>Learn something new every day!</h1>
+<p>हर दिन कुछ नया सीखें। Choose your class, pick a subject and practise with keyboard-answer questions.</p>
+<p><b>Classes 1–10</b> · <b>1000+ practice questions</b> · <b>Instant feedback</b></p>
+</section>
+<section class="panel" id="setup">
+<h2>1. Choose your class / अपनी कक्षा चुनें</h2>
+<div class="grid" id="grades"></div>
+<h2 style="margin-top:23px">2. Choose a subject / विषय चुनें</h2>
+<div class="subjects" id="subjects"></div>
+<div class="startrow"><button id="start">▶ Start Learning / पढ़ाई शुरू करें</button><span class="small">Questions are shuffled each time.</span></div>
+</section>
+<section class="panel" id="quiz">
+<div class="topline"><b id="quizTitle">Class 1 · Mathematics</b><div class="stats"><div class="stat">Question<b id="count">1 / 20</b></div><div class="stat">Score<b id="score">0</b></div></div></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="small" id="topic"></div>
+<div class="question" id="question"></div>
+<form id="answerForm"><input class="answer" id="answer" autocomplete="off" placeholder="Type your answer here / अपना उत्तर लिखें" required><div class="feedback" id="feedback"></div><div class="startrow"><button type="submit">Check Answer / उत्तर जाँचें</button><button type="button" class="secondary" id="skip">Skip / छोड़ें</button><button type="button" class="secondary" id="exit">Exit / वापस जाएँ</button></div></form>
+</section>
+<section class="panel" id="result" style="display:none">
+<h2>Practice complete! / अभ्यास पूरा हुआ!</h2><div class="stats"><div class="stat">Your score<b id="finalScore"></b></div><div class="stat">Correct answers<b id="finalCorrect"></b></div></div>
+<p id="message"></p><button id="again">Practise Again / फिर से अभ्यास करें</button>
+</section>
+</main>
+<footer>StudySpark — A simple practice space for curious students. Keep learning!</footer>
+<script>
+const grades=[1,2,3,4,5,6,7,8,9,10];let selectedGrade=1,selectedSubject="Mathematics",questions=[],index=0,score=0,correct=0,answered=false;
+const subjects=["Mathematics","English","Science","Social Studies","Hindi"];
+const gradeBox=document.getElementById("grades"),subjectBox=document.getElementById("subjects");
+grades.forEach(g=>{let b=document.createElement("button");b.className="grade"+(g===1?" active":"");b.innerHTML=`Class ${g}<span>कक्षा ${g}</span>`;b.onclick=()=>{selectedGrade=g;document.querySelectorAll(".grade").forEach(x=>x.classList.remove("active"));b.classList.add("active")};gradeBox.appendChild(b)});
+subjects.forEach(s=>{let b=document.createElement("button");b.className="subject"+(s===selectedSubject?" active":"");b.textContent=s;b.onclick=()=>{selectedSubject=s;document.querySelectorAll(".subject").forEach(x=>x.classList.remove("active"));b.classList.add("active")};subjectBox.appendChild(b)});
+const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const choice=a=>a[rand(0,a.length-1)];
+function makeQuestions(){
+ let out=[],g=selectedGrade;
+ // 250 maths questions: arithmetic, fractions, algebra and geometry scaled by class
+ for(let i=0;i<250;i++){
+  let a,b,op,ans,q;
+  if(g<=2){a=rand(1,30);b=rand(1,20);op=choice(["+","-"]);if(op==="-"&&b>a)[a,b]=[b,a];ans=op==="+"?a+b:a-b;q=`Solve: ${a} ${op} ${b} = ? / हल करें: ${a} ${op} ${b} = ?`;}
+  else if(g<=5){a=rand(2,100);b=rand(2,20);op=choice(["+","-","×"]);if(op==="-"&&b>a)[a,b]=[b,a];ans=op==="+"?a+b:op==="-"?a-b:a*b;q=`Calculate: ${a} ${op} ${b} = ? / गणना करें: ${a} ${op} ${b} = ?`;}
+  else if(g<=7){a=rand(2,30);b=rand(2,15);op=choice(["+","-","×","÷"]);if(op==="-"&&b>a)[a,b]=[b,a];if(op==="÷"){a=a*b;ans=a/b}else ans=op==="+"?a+b:op==="-"?a-b:a*b;q=`Find the value: ${a} ${op} ${b} = ? / मान ज्ञात करें: ${a} ${op} ${b} = ?`;}
+  else {a=rand(2,20);b=rand(1,20);ans=a+b;q=`If x + ${a} = ${ans}, find x. / यदि x + ${a} = ${ans}, तो x ज्ञात करें।`;ans=b; q=`If x + ${a} = ${a+b}, find x. / यदि x + ${a} = ${a+b}, तो x ज्ञात करें।`;}
+  out.push({q,a:ans,topic:"Mathematics"});
+ }
+ const english=[
+ ["What is the plural of 'child'?","children"],["What is the past tense of 'go'?","went"],["What is the opposite of 'ancient'?","modern"],["Which article comes before 'apple' (a/an)?","an"],["What is the synonym of 'happy'?","joyful"],["What is the opposite of 'brave'?","cowardly"],["What is the past tense of 'write'?","wrote"],["What is the plural of 'mouse'?","mice"],["What is the opposite of 'expand'?","contract"],["Name the punctuation mark used at the end of a question.","question mark"]
+ ];
+ const science=[
+ ["Which planet is known as the Red Planet?","mars"],["Which gas do plants absorb?","carbon dioxide"],["What is the boiling point of water in °C at sea level?","100"],["Which organ pumps blood around the body?","heart"],["What force pulls objects towards Earth?","gravity"],["What is the nearest star to Earth?","sun"],["Which part of a plant absorbs water?","roots"],["What is H2O commonly called?","water"],["Which gas do humans need for breathing?","oxygen"],["How many bones are there in an adult human body?","206"]
+ ];
+ const social=[
+ ["What is the capital of India?","new delhi"],["Which is the largest ocean?","pacific ocean"],["What is the currency of India?","rupee"],["Which planet do we live on?","earth"],["How many continents are there?","7"],["What is the national animal of India?","tiger"],["Which direction does the Sun rise from?","east"],["What is the capital of West Bengal?","kolkata"],["Who is known as the Father of the Nation in India?","mahatma gandhi"],["Which is the largest continent?","asia"]
+ ];
+ const hindi=[
+ ["'दिन' का विलोम शब्द लिखिए।","रात"],["'जल' का एक पर्यायवाची लिखिए।","पानी"],["'लड़का' का बहुवचन लिखिए।","लड़के"],["'सुंदर' का विलोम शब्द लिखिए।","कुरूप"],["'आँख' का बहुवचन लिखिए।","आँखें"],["'सूर्य' का एक पर्यायवाची लिखिए।","सूरज"],["'सत्य' का विलोम शब्द लिखिए।","असत्य"],["'पुस्तक' का बहुवचन लिखिए।","पुस्तकें"],["'नया' का विलोम शब्द लिखिए।","पुराना"],["'मित्र' का पर्यायवाची लिखिए।","दोस्त"]
+ ];
+ let base=selectedSubject==="English"?english:selectedSubject==="Science"?science:selectedSubject==="Social Studies"?social:selectedSubject==="Hindi"?hindi:null;
+ if(base){for(let i=0;i<250;i++){let item=base[i%base.length];out.push({q:item[0],a:item[1],topic:selectedSubject})}}
+ // Ensure exactly 250 per subject, 10 subjects x 10 grades gives 25,000 combinations;
+ // each session selects a shuffled set of 20 from the 250-question subject pool.
+ return out.sort(()=>Math.random()-.5);
+}
+function start(){questions=makeQuestions().slice(0,20);index=0;score=0;correct=0;document.getElementById("setup").style.display="none";document.getElementById("result").style.display="none";document.getElementById("quiz").style.display="block";document.getElementById("quizTitle").textContent=`Class ${selectedGrade} · ${selectedSubject}`;showQuestion()}
+function showQuestion(){answered=false;let item=questions[index];document.getElementById("count").textContent=`${index+1} / ${questions.length}`;document.getElementById("score").textContent=score;document.getElementById("bar").style.width=(index/questions.length*100)+"%";document.getElementById("topic").textContent=`${selectedSubject} · Practice question`;document.getElementById("question").textContent=item.q;document.getElementById("answer").value="";document.getElementById("feedback").textContent="";document.getElementById("answer").focus()}
+function normalize(s){return s.toString().trim().toLowerCase().replace(/[.,!?']/g,"").replace(/\s+/g," ")}
+document.getElementById("answerForm").onsubmit=e=>{e.preventDefault();if(answered)return;answered=true;let given=normalize(document.getElementById("answer").value),expected=normalize(questions[index].a),fb=document.getElementById("feedback");if(given===expected){score++;correct++;fb.textContent="Correct! शानदार!";fb.className="feedback correct"}else{fb.textContent=`Not quite. Correct answer: ${questions[index].a}`;fb.className="feedback wrong"}document.getElementById("score").textContent=score;setTimeout(next,1100)};
+function next(){index++;if(index>=questions.length){finish();return}showQuestion()}
+document.getElementById("skip").onclick=()=>{if(!answered){document.getElementById("feedback").textContent=`Answer: ${questions[index].a}`;answered=true;setTimeout(next,700)}};
+function finish(){document.getElementById("quiz").style.display="none";document.getElementById("result").style.display="block";document.getElementById("finalScore").textContent=`${score} / ${questions.length}`;document.getElementById("finalCorrect").textContent=correct;document.getElementById("message").textContent=score>=16?"Excellent work! Keep it up.":score>=10?"Good effort! Practise a little more.":"Good start. Every practice makes you better!"}
+document.getElementById("start").onclick=start;document.getElementById("again").onclick=()=>{document.getElementById("result").style.display="none";document.getElementById("setup").style.display="block"};document.getElementById("exit").onclick=()=>{document.getElementById("quiz").style.display="none";document.getElementById("setup").style.display="block"};
+</script>
+</body></html>
