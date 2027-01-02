@@ -100,4 +100,178 @@ document.getElementById("skip").onclick=()=>{if(!answered){document.getElementBy
 function finish(){document.getElementById("quiz").style.display="none";document.getElementById("result").style.display="block";document.getElementById("finalScore").textContent=`${score} / ${questions.length}`;document.getElementById("finalCorrect").textContent=correct;document.getElementById("message").textContent=score>=16?"Excellent work! Keep it up.":score>=10?"Good effort! Practise a little more.":"Good start. Every practice makes you better!"}
 document.getElementById("start").onclick=start;document.getElementById("again").onclick=()=>{document.getElementById("result").style.display="none";document.getElementById("setup").style.display="block"};document.getElementById("exit").onclick=()=>{document.getElementById("quiz").style.display="none";document.getElementById("setup").style.display="block"};
 </script>
+<!-- EduVyntra Premium -->
+<section class="ev-premium" id="premium">
+
+  <div class="ev-premium-heading">
+    <span class="ev-premium-tag">✦ PREMIUM LEARNING</span>
+    <h2>Upgrade Your Learning</h2>
+    <p>Learn more. Practice more. Achieve more.</p>
+  </div>
+
+  <div class="ev-premium-plan">
+    <div>
+      <span class="ev-plan-label">MONTHLY PLAN</span>
+      <h2>₹100 <small>/ month</small></h2>
+      <p>Unlock a smarter way to learn with EduVyntra.</p>
+    </div>
+
+    <div class="ev-premium-features">
+      <div>🎥 <span><b>AI Science Videos</b><small>Easy-to-understand explanations</small></span></div>
+      <div>📖 <span><b>Chapter-wise Lessons</b><small>Learn every chapter step by step</small></span></div>
+      <div>🧠 <span><b>Special Quizzes</b><small>Test your knowledge</small></span></div>
+      <div>✍️ <span><b>Extra Practice</b><small>More questions to improve</small></span></div>
+      <div>📊 <span><b>Progress Reports</b><small>Track your learning progress</small></span></div>
+    </div>
+
+    <button class="ev-premium-btn" onclick="evPremiumMessage()">
+      Get Premium <span>→</span>
+    </button>
+
+    <p class="ev-premium-note" id="ev-premium-note">
+      Secure payment and activation coming soon.
+    </p>
+  </div>
+</section>
+
+<style>
+.ev-premium {
+  max-width: 850px;
+  margin: 35px auto;
+  padding: 24px 16px;
+  font-family: inherit;
+  color: inherit;
+}
+
+.ev-premium-heading {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.ev-premium-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 7px 13px;
+  border-radius: 30px;
+  background: #eef2ff;
+  color: #4f46e5;
+}
+
+.ev-premium-heading h2 {
+  font-size: 27px;
+  margin: 13px 0 7px;
+}
+
+.ev-premium-heading p {
+  opacity: .7;
+  font-size: 14px;
+}
+
+.ev-premium-plan {
+  max-width: 510px;
+  margin: auto;
+  padding: 25px;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  background: #fff;
+  color: #172033;
+  box-shadow: 0 8px 28px rgba(15,23,42,.07);
+}
+
+.ev-plan-label {
+  color: #6366f1;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.ev-premium-plan h2 {
+  font-size: 34px;
+  margin: 9px 0;
+}
+
+.ev-premium-plan h2 small {
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.ev-premium-plan > div:first-child p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.ev-premium-features {
+  border-top: 1px solid #e5e7eb;
+  margin-top: 20px;
+  padding-top: 12px;
+}
+
+.ev-premium-features > div {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 20px;
+}
+
+.ev-premium-features span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ev-premium-features b {
+  font-size: 14px;
+}
+
+.ev-premium-features small {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.ev-premium-btn {
+  width: 100%;
+  margin-top: 22px;
+  padding: 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #4f46e5;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ev-premium-btn span {
+  margin-left: 8px;
+}
+
+.ev-premium-note {
+  text-align: center;
+  color: #64748b;
+  font-size: 11px;
+  margin: 13px 0 0;
+}
+
+@media (max-width: 480px) {
+  .ev-premium-plan {
+    padding: 19px;
+  }
+  .ev-premium-heading h2 {
+    font-size: 23px;
+  }
+}
+</style>
+
+<script>
+function evPremiumMessage() {
+  document.getElementById("ev-premium-note").innerText =
+    "Premium payment setup is coming soon. Ask your parent or guardian for help.";
+}
+</script>
+
 </body></html>
