@@ -268,9 +268,66 @@ document.getElementById("start").onclick=start;document.getElementById("again").
 </style>
 
 <script>
+<style>
+.ev-payment-panel {
+  display: none;
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #f8fafc;
+  animation: evSlide .3s ease;
+}
+
+.ev-payment-panel.show {
+  display: block;
+}
+
+.ev-payment-panel h3 {
+  margin-top: 0;
+  color: #172033;
+}
+
+.ev-buy-btn {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 9px;
+  background: #16a34a;
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+@keyframes evSlide {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+<div class="ev-payment-panel" id="evPaymentPanel">
+  <h3>Choose Your Premium Plan</h3>
+  <h2>₹100 / Month</h2>
+  <p>Get access to all Premium learning features.</p>
+
+  <button class="ev-buy-btn" onclick="alert('Secure payment setup coming soon. Ask your parent or guardian to help.')">
+    Buy Premium – ₹100
+  </button>
+</div>
+
+<script>
 function evPremiumMessage() {
-  document.getElementById("ev-premium-note").innerText =
-    "Premium payment setup is coming soon. Ask your parent or guardian for help.";
+  const panel = document.getElementById("evPaymentPanel");
+  panel.classList.toggle("show");
+
+  if (panel.classList.contains("show")) {
+    panel.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
+    });
+  }
+}
+</script>
 }
 </script>
 
