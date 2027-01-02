@@ -124,9 +124,9 @@ document.getElementById("start").onclick=start;document.getElementById("again").
       <div>📊 <span><b>Progress Reports</b><small>Track your learning progress</small></span></div>
     </div>
 
-    <button class="ev-premium-btn" onclick="evPremiumMessage()">
-      Get Premium <span>→</span>
-    </button>
+    <button class="ev-premium-btn" type="button"
+onclick="document.getElementById('evPaymentPanel').classList.toggle('show')">
+  Get Premium →
 
     <div id="evPaymentPanel" style="display:none; margin-top:15px; padding:15px; border:1px solid #ddd; border-radius:12px;">
   <h3>Choose Payment Method</h3>
