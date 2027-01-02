@@ -324,14 +324,14 @@ document.getElementById("start").onclick=start;document.getElementById("again").
 <script>
 function evPremiumMessage() {
   const panel = document.getElementById("evPaymentPanel");
-  panel.classList.toggle("show");
 
-  if (panel.classList.contains("show")) {
-    panel.scrollIntoView({
-      behavior: "smooth",
-      block: "nearest"
-    });
+  if (!panel) {
+    alert("Payment panel not found!");
+    return;
   }
+
+  panel.style.display =
+    panel.style.display === "block" ? "none" : "block";
 }
 </script>
 }
