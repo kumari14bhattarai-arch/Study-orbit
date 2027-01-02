@@ -260,82 +260,163 @@ document.getElementById("start").onclick=start;document.getElementById("again").
 
 @media (max-width: 480px) {
   .ev-premium-plan {
-    padding: 19px;
-  }
-  .ev-premium-heading h2 {
-    font-size: 23px;
-  }
-}
-</style>
 
-<script>
+<!-- EduVyntra Premium -->
+<section class="ev-premium" id="premium">
+  <div class="ev-premium-heading">
+    <span class="ev-premium-tag">✦ PREMIUM LEARNING</span>
+    <h2>Upgrade Your Learning</h2>
+    <p>Learn more. Practice more. Achieve more.</p>
+  </div>
+
+  <div class="ev-premium-plan">
+    <span class="ev-plan-label">MONTHLY PLAN</span>
+    <h2>₹100 <small>/ month</small></h2>
+    <p>Unlock a smarter way to learn with EduVyntra.</p>
+
+    <div class="ev-premium-features">
+      <div>🎥 <span><b>AI Science Videos</b><small>Easy-to-understand explanations</small></span></div>
+      <div>📖 <span><b>Chapter-wise Lessons</b><small>Learn every chapter step by step</small></span></div>
+      <div>🧠 <span><b>Special Quizzes</b><small>Test your knowledge</small></span></div>
+      <div>✍️ <span><b>Extra Practice</b><small>More questions to improve</small></span></div>
+      <div>📊 <span><b>Progress Reports</b><small>Track your learning progress</small></span></div>
+    </div>
+
+    <button class="ev-premium-btn" onclick="evPremiumMessage()">
+      Get Premium →
+    </button>
+
+    <div id="evPaymentPanel" class="ev-payment-panel">
+      <h3>Choose Payment Method</h3>
+      <p>Premium Plan: ₹100 / Month</p>
+      <button class="ev-option" onclick="alert('UPI payment is not set up yet.')">UPI</button>
+      <button class="ev-option" onclick="alert('Ask your parent or guardian about redeem codes.')">Redeem Code</button>
+      <button class="ev-option" onclick="alert('Card payment is not set up yet.')">Credit / Debit Card</button>
+      <p class="ev-payment-note">Payment setup is not active yet.</p>
+    </div>
+  </div>
+</section>
+
 <style>
+.ev-premium {
+  max-width:850px;
+  margin:35px auto;
+  padding:24px 16px;
+}
+.ev-premium-heading {
+  text-align:center;
+  margin-bottom:24px;
+}
+.ev-premium-tag {
+  display:inline-block;
+  padding:7px 13px;
+  border-radius:30px;
+  background:#eef2ff;
+  color:#4f46e5;
+  font-size:11px;
+  font-weight:700;
+}
+.ev-premium-heading h2 {
+  font-size:27px;
+  margin:13px 0 7px;
+}
+.ev-premium-heading p {
+  color:#66718b;
+  font-size:14px;
+}
+.ev-premium-plan {
+  max-width:510px;
+  margin:auto;
+  padding:25px;
+  border:1px solid #e2e8f0;
+  border-radius:18px;
+  background:white;
+  color:#172033;
+  box-shadow:0 8px 28px rgba(15,23,42,.07);
+}
+.ev-plan-label {
+  color:#6366f1;
+  font-size:11px;
+  font-weight:700;
+}
+.ev-premium-plan h2 {
+  font-size:34px;
+  margin:9px 0;
+}
+.ev-premium-plan h2 small {
+  font-size:14px;
+  color:#64748b;
+}
+.ev-premium-features {
+  border-top:1px solid #e5e7eb;
+  margin-top:20px;
+  padding-top:12px;
+}
+.ev-premium-features > div {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:12px 0;
+  border-bottom:1px solid #f1f5f9;
+  font-size:20px;
+}
+.ev-premium-features span {
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+.ev-premium-features b {
+  font-size:14px;
+}
+.ev-premium-features small {
+  font-size:12px;
+  color:#64748b;
+}
+.ev-premium-btn {
+  width:100%;
+  margin-top:22px;
+  padding:14px;
+  border:0;
+  border-radius:10px;
+  background:#4f46e5;
+  color:white;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+}
 .ev-payment-panel {
-  display: none;
-  margin-top: 18px;
-  padding: 18px;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  background: #f8fafc;
-  animation: evSlide .3s ease;
+  display:none;
+  margin-top:18px;
+  padding:18px;
+  border:1px solid #e2e8f0;
+  border-radius:14px;
+  background:#f8fafc;
 }
-
 .ev-payment-panel.show {
-  display: block;
+  display:block;
 }
-
-.ev-payment-panel h3 {
-  margin-top: 0;
-  color: #172033;
+.ev-option {
+  display:block;
+  width:100%;
+  margin:10px 0;
+  background:#365cf5;
 }
-
-.ev-buy-btn {
-  width: 100%;
-  padding: 13px;
-  border: none;
-  border-radius: 9px;
-  background: #16a34a;
-  color: white;
-  font-weight: bold;
-  font-size: 15px;
+.ev-payment-note {
+  font-size:12px;
+  color:#66718b;
 }
-
-@keyframes evSlide {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+@media(max-width:480px) {
+  .ev-premium-plan {padding:19px}
+  .ev-premium-heading h2 {font-size:23px}
 }
 </style>
-
-<div class="ev-payment-panel" id="evPaymentPanel">
-  <h3>Choose Your Premium Plan</h3>
-  <h2>₹100 / Month</h2>
-  <p>Get access to all Premium learning features.</p>
-
-  <button class="ev-buy-btn" onclick="evPremiumMessage()">
-  Buy Premium – ₹100
-</button>
-
-<div id="evPaymentPanel" style="display:none; margin-top:15px; padding:15px; border:1px solid #ddd; border-radius:12px;">
-  <h3>Choose Payment Method</h3>
-  <p>UPI – Coming Soon</p>
-  <p>Redeem Code – Coming Soon</p>
-  <p>Credit/Debit Card – Coming Soon</p>
-</div>
 
 <script>
 function evPremiumMessage() {
   const panel = document.getElementById("evPaymentPanel");
-
-  if (!panel) {
-    alert("Payment panel not found!");
-    return;
-  }
-
-  panel.style.display =
-    panel.style.display === "block" ? "none" : "block";
+  panel.classList.toggle("show");
 }
 </script>
-}
-</script>
+
 
 </body></html>
